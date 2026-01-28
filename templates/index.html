@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Quiz by James</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="container">
+    <div class="nav">
+      <div class="brand">
+        <div class="logo"></div>
+        <div>Quiz by James E</div>
+      </div>
+      <div class="badge">Structured JSON • Pydantic</div>
+    </div>
+
+    <div class="hero">
+      <h1>Generate quizzes from your notes</h1>
+      <p class="subtitle">Write your notes below and wait for quiz to generate.</p>
+    </div>
+
+    {% if error %}
+      <div class="error">{{ error }}</div>
+    {% endif %}
+
+    <div class="grid">
+      <div class="card">
+        <h2>Input</h2>
+        <form method="POST" action="/generate">
+          <label class="label">Notes</label>
+          <textarea name="notes" rows="14" placeholder="Paste your notes here..."></textarea>
+
+          <div class="row">
+            <div>
+              <label class="label">Number of Questions</label>
+              <select name="num_questions">
+                <option value="3">3</option>
+                <option value="5" selected>5</option>
+                <option value="8">8</option>
+                <option value="10">10</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="label">Difficulty</label>
+              <select name="difficulty">
+                <option value="easy">easy</option>
+                <option value="medium" selected>medium</option>
+                <option value="hard">hard</option>
+              </select>
+            </div>
+          </div>
+
+          <button class="btn" type="submit">Generate Quiz</button>
+          <div class="small">Tip: paste 4–10 lines of notes for best results.</div>
+        </form>
+      </div>
+
+      <div class="card">
+        <h2>Creator's Note</h2>
+        <p class="subtitle" style="margin-top:0;">
+          This project was built as a hands-on way to experiment with applied AI by turning study notes into automatically generated quizzes. I hope you guys enjoy and good luck studying!
+        </p>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
